@@ -1,0 +1,7 @@
+[theme]
+base = "light"
+primaryColor = "#d2ebeb"              # Clinical blue accent
+backgroundColor = "#0d1b2b"           # Soft off-white background
+secondaryBackgroundColor = "#E2E8F0"  # Subtle cool-gray cards
+textColor = "#dbe4f2"                 # Dark charcoal text
+font = "sans serif"

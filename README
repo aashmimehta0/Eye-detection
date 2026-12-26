@@ -1,0 +1,23 @@
+Real-Time Medical AI: Ocular Fatigue & Drowsiness Detection System
+
+An end-to-end computer vision and deep learning pipeline that detects ocular fatigue and drowsiness in real time via webcam. Using **MediaPipe's 3D Face Landmarker**, **Pandas** temporal feature engineering, a class-weighted **PyTorch** neural network, and an interactive **Streamlit** dashboard, the system tracks eye openness, counts blinks, predicts fatigue probability, and logs session telemetry.
+
+Key Features
+
+Real-Time 3D Facial Landmark Extraction: Processes live webcam feeds at 30–60+ FPS using the MediaPipe Tasks API (`FaceLandmarker`) to extract 478 3D facial coordinates.
+Bilateral Eye Aspect Ratio (EAR) Tracking:Computes real-time left, right, and average EAR metrics to detect blinks and prolonged eyelid closure.
+Temporal Feature Engineering (`Pandas`): Generates rolling window statistics (10-frame rolling mean, rolling standard deviation, 15-frame rolling minimum, and bilateral asymmetry) to capture gradual eyelid droop rather than isolated blinks.
+Custom PyTorch Neural Network (`FatigueNet`): A Multi-Layer Perceptron (MLP) trained with class-weighted Binary Cross-Entropy (`BCEWithLogitsLoss`) to handle imbalanced alert vs. drowsy frame distributions.
+Interactive Clinical Dashboard (`Streamlit`): Provides live webcam inference with an adjustable probability threshold slider alongside a telemetry analytics tab for inspecting historical EAR trends and blink counts.
+
+Project Architecture
+
+medical-detection/
+├── detection.py              # Live webcam capture, EAR calculation & CSV telemetry logger
+├── train_nn.py               # Pandas feature engineering & PyTorch MLP training pipeline
+├── app.py                    # Streamlit web dashboard for live inference & analytics
+├── face_landmarker.task      # Pretrained MediaPipe 3D Face Landmarker model
+├── fatigue_nn.pth            # Saved PyTorch neural network weights
+├── scaler.joblib             # Fitted StandardScaler for live feature normalization
+├── fatigue_session_log.csv   # Recorded session telemetry data
+└── requirements.txt          # Python dependencies
